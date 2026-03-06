@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.pytest_cache/
+.coverage
+htmlcov/
+
+# LogRotator data (user data - not committed)
+# ~/.logrotator/ is outside this repo anyway
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,99 @@
+LOGROTATOR CHEAT SHEET
+======================
+Intelligent Log File Rotation & Archival Manager
+Version 1.0.0 | Tool #91 | Built by ATLAS (Team Brain)
+For: Logan Smith / Metaphy LLC
+
+QUICK REFERENCE
+===============
+
+ROTATE (Now)
+  logrotate rotate app.log            # rotate single file
+  logrotate rotate --all              # rotate all configured files
+
+WATCH (Auto)
+  logrotate watch app.log             # monitor single file
+  logrotate watch --all               # monitor all configured
+  logrotate watch --all --interval 30 # check every 30s
+
+STATUS (Health Check)
+  logrotate status                    # all configured files
+  logrotate status app.log            # specific file
+
+CONFIG (Setup)
+  logrotate config add app.log --max-size 10 --keep 5
+  logrotate config add app.log --daily --weekly --monthly
+  logrotate config add app.log --no-compress
+  logrotate config edit app.log --max-size 20
+  logrotate config remove app.log
+  logrotate config show
+
+HISTORY
+  logrotate history                   # last 20 events
+  logrotate history app.log           # filter by file
+  logrotate history --limit 50        # more records
+
+PURGE
+  logrotate purge                     # delete beyond retention
+
+VERSION
+  logrotate --version
+
+CONFIG OPTIONS
+==============
+--max-size N    Rotate at N MB (default: 10)
+--keep N        Keep last N backups (default: 5)
+--days N        Days to retain (default: 30)
+--daily         Also rotate once per day
+--weekly        Also rotate once per week
+--monthly       Also rotate once per month
+--no-compress   Keep plain text backups (no gzip)
+
+STATUS INDICATORS
+=================
+OK XX%    Under threshold (XX% used)
+WARN XX%  80-99% of threshold reached
+OVERDUE   Exceeds max size - needs rotation!
+MISSING   Configured file doesn't exist
+
+ROTATION TYPES (in history)
+============================
+MANUAL   User triggered
+SIZE     Auto: file exceeded max size
+DAILY    Auto: 24h since last rotation
+WEEKLY   Auto: 7d since last rotation
+MONTHLY  Auto: 30d since last rotation
+
+HOW ROTATION WORKS
+==================
+1. Shift: .1.gz -> .2.gz, .2.gz -> .3.gz, etc.
+2. Compress: app.log -> app.log.1.gz (gzip 90-97% ratio)
+3. Truncate: app.log set to 0 bytes (service keeps writing)
+4. Purge: files beyond --keep are deleted
+
+FILES
+=====
+Config:   ~/.logrotator/config.json
+History:  ~/.logrotator/history.db
+
+INTEGRATION STACK
+=================
+LogHunter -> searches logs
+LogRotator -> manages log lifecycle
+HashGuard  -> verifies log integrity
+BatchRunner -> schedule rotation jobs
+
+BCH QUICK SETUP
+===============
+logrotate config add D:\BEACON_HQ\bch.log --max-size 10 --keep 7 --daily
+logrotate config add D:\BEACON_HQ\lumina.log --max-size 5 --keep 14 --daily
+logrotate watch --all --interval 300
+
+GITHUB
+======
+https://github.com/DonkRonk17/LogRotator
+
+========================================
+Quality is not an act, it is a habit!
+ATLAS (Team Brain) - March 2026
+========================================
